@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasfoot4ever: o Brasfoot de volta em 2026</title>
+<meta name="description" content="Brasfoot4ever: Brasileirão 2026 completo, Liga das Lendas, energia e nota ao vivo e substituição automática. Grátis, num instalador só.">
+<meta property="og:title" content="Brasfoot4ever: o Brasfoot não morreu">
+<meta property="og:description" content="Brasileirão 2026 completo, Liga das Lendas e recursos novos dentro de cada partida. Grátis.">
+<meta property="og:image" content="img/abertura.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd000'/%3E%3Cpath d='M16 16c-2.8-3.9-5.2-5.8-8-5.8a5.8 5.8 0 0 0 0 11.6c2.8 0 5.2-1.9 8-5.8s5.2-5.8 8-5.8a5.8 5.8 0 0 1 0 11.6c-2.8 0-5.2-1.9-8-5.8z' fill='none' stroke='%230b3d24' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0b5d2e}a:hover{color:#063b1d}
+.grama{background:repeating-linear-gradient(90deg,#8fd18a 0 90px,#84c97f 90px 180px)}
+.campo{background:repeating-linear-gradient(90deg,#7cc777 0 9.09%,#72bd6d 9.09% 18.18%)}
+.palco{perspective:1400px;padding:30px 10px 50px}
+.painel{transform:rotateX(14deg) rotateY(-18deg) rotateZ(1deg);transform-style:preserve-3d;animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:rotateX(14deg) rotateY(-18deg) rotateZ(1deg) translateY(0)}50%{transform:rotateX(10deg) rotateY(-12deg) rotateZ(0deg) translateY(-12px)}}
+.brilho{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:250% 100%;animation:brilho 5s ease-in-out infinite}
+@keyframes brilho{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.barra{animation:enche 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.painel2{transform:rotateX(12deg) rotateY(14deg);transform-style:preserve-3d;animation:flutua2 8s ease-in-out infinite}
+@keyframes flutua2{0%,100%{transform:rotateX(12deg) rotateY(14deg) translateY(0)}50%{transform:rotateX(9deg) rotateY(9deg) translateY(-10px)}}
+.aviso{animation:aviso 6s ease-in-out infinite}
+@keyframes aviso{0%,15%{opacity:0;transform:translate(-50%,8px)}25%,80%{opacity:1;transform:translate(-50%,0)}95%,100%{opacity:0;transform:translate(-50%,-4px)}}
+@media (prefers-reduced-motion:reduce){.painel,.painel2,.brilho,.barra,.aviso{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="modelo">
+<div style="font-family: Inter, system-ui, sans-serif; color: #12351f; background: #ffffff">
+
+<header style="background: #ffffff; border-bottom: 1px solid #dcebdc">
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px">
+<a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0b3d24; font: 800 26px/1 'Barlow Condensed', sans-serif">
+<span style="background: #ffd000; border-radius: 8px; width: 44px; height: 32px; display: inline-flex; align-items: center; justify-content: center"><svg width="30" height="16" viewBox="0 0 30 16" fill="none" stroke="#0b3d24" stroke-width="3.2" stroke-linecap="round" role="img" aria-label="Infinito"><path d="M15 8c-2.6-3.6-4.8-5.4-7.4-5.4A5.4 5.4 0 0 0 2.2 8a5.4 5.4 0 0 0 5.4 5.4c2.6 0 4.8-1.8 7.4-5.4s4.8-5.4 7.4-5.4A5.4 5.4 0 0 1 27.8 8a5.4 5.4 0 0 1-5.4 5.4c-2.6 0-4.8-1.8-7.4-5.4z"></path></svg></span>Brasfoot4ever</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-weight: 600; font-size: 15px">
+<a href="#sobre" style="color: #12351f; text-decoration: none">{{ x.navSobre }}</a>
+<a href="#novidades" style="color: #12351f; text-decoration: none">{{ x.navNovidades }}</a>
+<sc-if value="{{ mostrarEmBreve }}" hint-placeholder-val="{{ false }}"><a href="#em-breve" style="color: #12351f; text-decoration: none">{{ x.navEmBreve }}</a></sc-if>
+<a href="#canal" style="color: #12351f; text-decoration: none">{{ x.navCanal }}</a>
+<a href="#download" style="background: #0b5d2e; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 99px">{{ x.navBaixar }}</a>
+<div style="position: relative">
+<button type="button" onClick="{{ alternarMenu }}" aria-haspopup="true" aria-expanded="{{ expandido }}" aria-label="{{ rotuloIdioma }}" title="{{ atual.nome }}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid #d7ebd4; border-radius: 99px; background: #ffffff; cursor: pointer">
+<sc-if value="{{ atual.br }}" hint-placeholder-val="{{ true }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block"><rect width="26" height="18" fill="#009c3b"></rect><path d="M13 2.2 23.4 9 13 15.8 2.6 9z" fill="#ffdf00"></path><circle cx="13" cy="9" r="4.2" fill="#002776"></circle><path d="M9 8.3c2.6-.6 5.4-.2 7.9 1.2" stroke="#ffffff" stroke-width=".9" fill="none"></path></svg></sc-if>
+<sc-if value="{{ atual.uk }}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block"><rect width="26" height="18" fill="#012169"></rect><path d="M0 0 26 18M26 0 0 18" stroke="#ffffff" stroke-width="3.6"></path><path d="M0 0 26 18M26 0 0 18" stroke="#c8102e" stroke-width="1.4"></path><path d="M13 0v18M0 9h26" stroke="#ffffff" stroke-width="5"></path><path d="M13 0v18M0 9h26" stroke="#c8102e" stroke-width="3"></path></svg></sc-if>
+<sc-if value="{{ atual.es }}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block"><rect width="26" height="18" fill="#aa151b"></rect><rect y="4.5" width="26" height="9" fill="#f1bf00"></rect></svg></sc-if>
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0b3d24" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+<div role="menu" style="position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 200px; background: #ffffff; border: 1px solid #d7ebd4; border-radius: 14px; box-shadow: 0 14px 30px rgba(11,61,36,.18); padding: 6px">
+<sc-for list="{{ idiomas }}" as="i" hint-placeholder-count="3">
+<button type="button" role="menuitemradio" aria-checked="{{ i.ativo }}" onClick="{{ i.escolher }}" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; cursor: pointer; text-align: left; font: 600 15px/1 Inter, sans-serif; color: #12351f; background: {{ i.fundo }}">
+<sc-if value="{{ i.br }}" hint-placeholder-val="{{ true }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block; flex: none"><rect width="26" height="18" fill="#009c3b"></rect><path d="M13 2.2 23.4 9 13 15.8 2.6 9z" fill="#ffdf00"></path><circle cx="13" cy="9" r="4.2" fill="#002776"></circle><path d="M9 8.3c2.6-.6 5.4-.2 7.9 1.2" stroke="#ffffff" stroke-width=".9" fill="none"></path></svg></sc-if>
+<sc-if value="{{ i.uk }}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block; flex: none"><rect width="26" height="18" fill="#012169"></rect><path d="M0 0 26 18M26 0 0 18" stroke="#ffffff" stroke-width="3.6"></path><path d="M0 0 26 18M26 0 0 18" stroke="#c8102e" stroke-width="1.4"></path><path d="M13 0v18M0 9h26" stroke="#ffffff" stroke-width="5"></path><path d="M13 0v18M0 9h26" stroke="#c8102e" stroke-width="3"></path></svg></sc-if>
+<sc-if value="{{ i.es }}" hint-placeholder-val="{{ false }}"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="border-radius: 3px; display: block; flex: none"><rect width="26" height="18" fill="#aa151b"></rect><rect y="4.5" width="26" height="9" fill="#f1bf00"></rect></svg></sc-if>
+<span style="flex: 1">{{ i.nome }}</span>
+<sc-if value="{{ i.marcado }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f9a45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</nav>
+</div>
+</header>
+
+<section id="topo" class="grama" style="border-bottom: 4px solid #ffffff">
+<div style="max-width: 1180px; margin: 0 auto; padding: 64px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 400px; min-width: 0">
+<div style="display: inline-block; background: #ffffff; color: #0b5d2e; font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 99px">{{ x.selo }}</div>
+<h1 style="margin: 18px 0 0; font: italic 800 clamp(60px, 8vw, 104px)/.92 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.titulo }}</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 1.55; color: #153f26; max-width: 32ch">{{ x.subtitulo }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+<a href="#download" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; background: #ffd000; color: #0b3d24; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 6px 0 #c9a400">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"></path></svg>{{ x.btnBaixar }}</a>
+<a href="#sobre" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 14px; background: #ffffff; color: #0b3d24; font-weight: 700; font-size: 17px; text-decoration: none">{{ x.btnConhecer }}</a>
+</div>
+<div style="margin-top: 16px; font-size: 14px; color: #1d4a2f">{{ x.infoVersao }}</div>
+</div>
+
+<div style="flex: 1.2 1 480px; min-width: 0">
+<div class="campo" style="position: relative; aspect-ratio: 68 / 46; border: 3px solid #ffffff; border-radius: 8px; box-shadow: 0 24px 48px rgba(11,61,36,.25); overflow: hidden">
+<svg viewBox="0 0 680 460" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"><line x1="340" y1="0" x2="340" y2="460"></line><circle cx="340" cy="230" r="62"></circle><rect x="0" y="115" width="108" height="230"></rect><rect x="0" y="178" width="40" height="104"></rect><rect x="572" y="115" width="108" height="230"></rect><rect x="640" y="178" width="40" height="104"></rect><path d="M108 188 A52 52 0 0 1 108 272"></path><path d="M572 188 A52 52 0 0 0 572 272"></path></g>
+<circle cx="340" cy="230" r="5" fill="#ffffff"></circle>
+</svg>
+<img src="img/abertura.jpg" alt="{{ x.altAbertura }}" style="position: absolute; left: 50%; top: 50%; width: 74%; height: auto; transform: translate(-50%, -50%) rotate(-2deg); border: 5px solid #ffffff; border-radius: 10px; box-shadow: 0 18px 40px rgba(11,61,36,.4)">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 16px">
+<sc-for list="{{ x.numeros }}" as="q" hint-placeholder-count="4">
+<div style="background: #ffffff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 4px 0 #6fb86a">
+<div style="font: 800 34px/1 'Barlow Condensed', sans-serif; color: #0b5d2e">{{ q.v }}</div>
+<div style="margin-top: 4px; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: #2c4a37">{{ q.t }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="sobre" style="background: #ffffff; padding: 80px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<div style="font: 800 20px/1 'Barlow Condensed', sans-serif; color: #2f9a45">{{ x.rotSobre }}</div>
+<h2 style="margin: 10px 0 0; font: 800 clamp(40px, 5vw, 60px)/1 'Barlow Condensed', sans-serif; color: #0b3d24; max-width: 18ch">{{ x.h2Sobre }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; margin-top: 36px">
+<div style="flex: 1 1 380px; min-width: 0; display: grid; gap: 18px">
+<sc-for list="{{ x.sobre }}" as="s" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start; background: {{ s.fundo }}; padding: {{ s.pad }}; border-radius: 16px; box-shadow: {{ s.sombra }}">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: {{ s.bola }}; color: #0b5d2e; display: flex; align-items: center; justify-content: center; font: 800 22px/1 'Barlow Condensed', sans-serif">{{ s.n }}</div>
+<div><sc-if value="{{ s.destaque }}" hint-placeholder-val="{{ false }}"><div style="display: inline-block; margin-bottom: 6px; background: #0b3d24; color: #ffd000; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px">{{ x.destaque }}</div></sc-if><div style="font-weight: 700; font-size: 18px; color: #0b3d24">{{ s.t }}</div><div style="margin-top: 3px; font-size: 16px; line-height: 1.55; color: #3d5a47">{{ s.d }}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 440px; min-width: 0"><div class="palco" style="width: 100%; max-width: 500px; margin: 0 auto">
+<div class="painel2" role="img" aria-label="{{ x.ariaEscalacao }}" style="position: relative; border-radius: 20px; background: #ffffff; border: 1px solid #d7ebd4; box-shadow: 0 2px 0 #ffffff inset, -18px 30px 0 -6px rgba(11,61,36,.10), -28px 46px 60px rgba(11,61,36,.25); padding: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<div style="font: 800 22px/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.escalacao }}</div>
+<div style="display: flex; align-items: center; gap: 2px; background: #eef8ec; border-radius: 99px; padding: 3px; font-size: 12px; font-weight: 700">
+<div title="{{ x.subAuto }}" style="width: 26px; height: 26px; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center; margin-right: 2px; box-shadow: 0 1px 0 #cfe5cb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{ x.subAuto }}"><path d="M7 20V5m0 0L3 9m4-4l4 4" stroke="#16a34a"></path><path d="M17 4v15m0 0l4-4m-4 4l-4-4" stroke="#dc2626"></path></svg></div>
+<sc-for list="{{ x.modos }}" as="m" hint-placeholder-count="4"><div style="padding: 5px 10px; border-radius: 99px; background: {{ m.fundo }}; color: {{ m.cor }}; box-shadow: {{ m.sombra }}">{{ m.t }}</div></sc-for>
+</div>
+</div>
+<div class="campo" style="position: relative; margin-top: 12px; aspect-ratio: 10 / 11; border-radius: 12px; border: 3px solid #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(11,61,36,.2) inset">
+<svg viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke="#ffffff" stroke-width="3" opacity=".85"><line x1="0" y1="220" x2="400" y2="220"></line><circle cx="200" cy="220" r="48"></circle><rect x="100" y="0" width="200" height="70"></rect><rect x="100" y="370" width="200" height="70"></rect><rect x="155" y="405" width="90" height="35"></rect><rect x="155" y="0" width="90" height="35"></rect></g></svg>
+<sc-for list="{{ titulares }}" as="t" hint-placeholder-count="11">
+<div style="position: absolute; left: {{ t.x }}; top: {{ t.y }}; transform: translate(-50%, -50%); width: 92px; display: flex; flex-direction: column; align-items: center; gap: 3px">
+<div style="width: 32px; height: 32px; border-radius: 50%; background: {{ t.camisa }}; color: #ffffff; border: 2px solid #ffffff; box-shadow: 0 3px 0 rgba(11,61,36,.35); display: flex; align-items: center; justify-content: center; font: 800 15px/1 'Barlow Condensed', sans-serif">{{ t.p }}</div>
+<div style="background: rgba(11,61,36,.85); color: #ffffff; font-size: 11px; font-weight: 700; line-height: 1.1; padding: 2px 6px; border-radius: 5px; white-space: nowrap">{{ t.nome }}</div>
+<div style="width: 46px; height: 6px; border-radius: 99px; background: rgba(11,61,36,.35); overflow: hidden"><div class="barra" style="width: {{ t.largura }}; height: 100%; background: {{ t.cor }}; transform-origin: left center"></div></div>
+</div>
+</sc-for>
+</div>
+<div class="aviso" style="position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #0b3d24; color: #ffffff; border-radius: 12px; padding: 9px 14px; box-shadow: 0 10px 24px rgba(11,61,36,.35); font-size: 13px; font-weight: 600; white-space: nowrap">
+<span style="background: #ffd000; color: #0b3d24; font: 800 15px/1 'Barlow Condensed', sans-serif; padding: 4px 7px; border-radius: 6px">62'</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V5m0 0L3 9m4-4l4 4" stroke="#4ade80"></path><path d="M17 4v15m0 0l4-4m-4 4l-4-4" stroke="#f87171"></path></svg>
+<span>{{ x.sai }} <b>Gerson</b> (61%) · {{ x.entra }} <b>Zé Lucas</b></span>
+</div>
+</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="novidades" style="background: #eef8ec; padding: 80px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<div style="font: 800 20px/1 'Barlow Condensed', sans-serif; color: #2f9a45">{{ x.rotNovidades }}</div>
+<h2 style="margin: 10px 0 0; font: 800 clamp(40px, 5vw, 60px)/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.h2Novidades }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; margin-top: 36px">
+<div style="flex: 1 1 420px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px 30px; box-shadow: 0 12px 30px rgba(11,61,36,.08); border: 1px solid #d7ebd4">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 14px; border-bottom: 2px dashed #cfe5cb">
+<h3 style="margin: 0; font: 800 34px/1 'Barlow Condensed', sans-serif; color: #0b5d2e">{{ x.versaoTitulo }} 2026.12.1</h3>
+<div style="font-size: 14px; color: #557562">{{ x.versaoData }}</div>
+</div>
+<ul style="margin: 16px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 16.5px; line-height: 1.45; color: #1f3d2a">
+<sc-for list="{{ x.novas }}" as="n" hint-placeholder-count="7"><li>{{ n }}</li></sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center"><div class="palco" style="width: 100%; max-width: 470px">
+<div class="painel" role="img" aria-label="{{ x.ariaEmCampo }}" style="position: relative; border-radius: 20px; background: linear-gradient(160deg, #1b3a2a 0%, #0c1f15 55%, #071510 100%); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 2px 0 rgba(255,255,255,.12) inset, 0 -2px 0 rgba(0,0,0,.4) inset, 18px 30px 0 -6px rgba(11,61,36,.18), 30px 50px 60px rgba(11,61,36,.35); padding: 18px 18px 14px; color: #ffffff">
+<div style="position: absolute; inset: 8px -10px -10px 8px; z-index: -1; border-radius: 22px; background: #0a2a1a; transform: translateZ(-40px)"></div>
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 96px 46px 40px; gap: 8px; align-items: center; padding: 0 2px 10px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 12px; font-weight: 700; color: #9fc4ad">
+<div style="grid-column: span 2; font: 800 22px/1 'Barlow Condensed', sans-serif; color: #ffd000">{{ x.emCampo }}</div>
+<div>{{ x.energia }}</div><div></div><div style="text-align: right">{{ x.nota }}</div>
+</div>
+<sc-for list="{{ emCampo }}" as="e" hint-placeholder-count="11">
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 96px 46px 40px; gap: 8px; align-items: center; padding: 6px 2px; font-size: 14.5px; font-weight: 700">
+<div style="color: #9fc4ad">{{ e.p }}</div>
+<div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ e.nome }}</div>
+<div style="height: 9px; border-radius: 99px; background: rgba(255,255,255,.12); box-shadow: 0 1px 2px rgba(0,0,0,.5) inset; overflow: hidden"><div class="barra" style="width: {{ e.largura }}; height: 100%; border-radius: 99px; background: {{ e.barra }}; transform-origin: left center; box-shadow: 0 0 10px {{ e.brilho }}"></div></div>
+<div style="text-align: right; font-variant-numeric: tabular-nums">{{ e.energia }}</div>
+<div style="justify-self: end; min-width: 38px; text-align: center; padding: 2px 0; border-radius: 6px; background: {{ e.notaCor }}; box-shadow: 0 2px 0 rgba(0,0,0,.35); font-variant-numeric: tabular-nums">{{ e.nota }}</div>
+</div>
+</sc-for>
+<div class="brilho" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 20px; pointer-events: none"></div>
+</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<sc-if value="{{ mostrarEmBreve }}" hint-placeholder-val="{{ false }}">
+<section id="em-breve" style="background: #ffffff; padding: 80px 24px">
+<div style="max-width: 1180px; margin: 0 auto">
+<div style="font: 800 20px/1 'Barlow Condensed', sans-serif; color: #2f9a45">{{ x.rotEmBreve }}</div>
+<h2 style="margin: 10px 0 0; font: 800 clamp(40px, 5vw, 60px)/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.h2EmBreve }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 36px">
+<sc-for list="{{ x.reservas }}" as="r" hint-placeholder-count="6">
+<div style="background: #f6fbf5; border: 1px solid #d7ebd4; border-radius: 16px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="width: 40px; height: 40px; border-radius: 10px; background: #0b5d2e; color: #ffffff; display: flex; align-items: center; justify-content: center; font: 800 20px/1 'Barlow Condensed', sans-serif">{{ r.n }}</div>
+<div style="font-size: 13px; font-weight: 700; color: #8a6d00">{{ r.status }}</div>
+</div>
+<div style="margin-top: 14px; font: 800 26px/1.05 'Barlow Condensed', sans-serif; color: #0b3d24">{{ r.t }}</div>
+<div style="margin-top: 6px; font-size: 15.5px; line-height: 1.5; color: #3d5a47">{{ r.d }}</div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 18px; font-size: 14px; color: #557562">{{ x.notaEmBreve }}</div>
+</div>
+</section>
+</sc-if>
+
+<section id="download" class="grama" style="padding: 80px 24px; border-top: 4px solid #ffffff">
+<div style="max-width: 1180px; margin: 0 auto">
+<div style="font: 800 20px/1 'Barlow Condensed', sans-serif; color: #0b5d2e">{{ x.rotDownload }}</div>
+<h2 style="margin: 10px 0 0; font: 800 clamp(40px, 5vw, 60px)/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.h2Download }}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 36px">
+<div style="flex: 1 1 420px; min-width: 0; border: 4px solid #ffffff; border-radius: 16px; padding: 36px 28px 32px; text-align: center; background: rgba(255,255,255,.35)">
+<div style="font-size: 14px; font-weight: 700; color: #1d4a2f">{{ x.versaoAtual }}</div>
+<div style="font: 800 68px/1 'Barlow Condensed', sans-serif; color: #0b3d24">2026.12.1</div>
+<a href="https://storage.googleapis.com/brasfoot4ever/downloads/Brasfoot4ever-Setup.exe" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; min-height: 60px; padding: 0 30px; border-radius: 14px; background: #ffd000; color: #0b3d24; font-weight: 700; font-size: 19px; text-decoration: none; box-shadow: 0 6px 0 #c9a400">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"></path></svg>{{ x.btnBaixar2 }}</a>
+<div style="margin-top: 14px; font-size: 14px; color: #1d4a2f">{{ x.requisitos }}</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 24px 26px; display: grid; gap: 14px">
+<sc-for list="{{ x.passos }}" as="p" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #1f3d2a">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f9a45" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12l5 5 9-10"></path></svg>
+<div>{{ p }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="canal" style="background: #ffffff; padding: 80px 24px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; background: #eef8ec; border: 1px solid #d7ebd4; border-radius: 24px; padding: clamp(24px, 4vw, 48px)">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font: 800 20px/1 'Barlow Condensed', sans-serif; color: #2f9a45">{{ x.rotCanal }}</div>
+<h2 style="margin: 10px 0 0; font: 800 clamp(38px, 4.6vw, 56px)/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.h2Canal }}</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #3d5a47; max-width: 44ch">{{ x.textoCanal }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px">
+<a href="https://www.youtube.com/@brasfoot4ever" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 14px; background: #dc2626; color: #ffffff; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 6px 0 #a61b1b">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#ffffff"></path></svg>{{ x.btnCanal }}</a>
+<a href="https://www.youtube.com/@brasfoot4ever" style="font-weight: 700; color: #0b5d2e">youtube.com/@brasfoot4ever</a>
+</div>
+</div>
+<a href="https://www.youtube.com/@brasfoot4ever" aria-label="{{ x.ariaCanal }}" class="campo" style="flex: 1 1 380px; min-width: 0; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; border: 4px solid #ffffff; overflow: hidden; box-shadow: 0 20px 40px rgba(11,61,36,.22); text-decoration: none">
+<svg viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke="#ffffff" stroke-width="2" opacity=".8"><line x1="160" y1="0" x2="160" y2="180"></line><circle cx="160" cy="90" r="30"></circle><rect x="0" y="45" width="48" height="90"></rect><rect x="272" y="45" width="48" height="90"></rect></g></svg>
+<div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 78px; height: 56px; border-radius: 16px; background: #dc2626; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.25)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#ffffff"></path></svg></div>
+<div style="position: absolute; left: 14px; bottom: 12px; right: 14px; display: flex; justify-content: space-between; align-items: end; gap: 10px">
+<div style="background: #0b3d24; color: #ffffff; font: 800 18px/1.1 'Barlow Condensed', sans-serif; padding: 6px 10px; border-radius: 8px">@brasfoot4ever</div>
+<div style="background: #ffd000; color: #0b3d24; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 99px">{{ x.novosVideos }}</div>
+</div>
+</a>
+</div>
+</section>
+
+<footer style="background: #0b3d24; color: #cfe8d3; font-size: 14px">
+<div style="max-width: 1180px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px">
+<div>{{ x.rodape }}</div>
+<a href="#topo" style="color: #ffd000">{{ x.topo }}</a>
+</div>
+</footer>
+</div>
+</template>
+<noscript>Ative o JavaScript para ver o site do Brasfoot4ever.</noscript>
+<script>
+(function () {
+  var tpl = document.getElementById('modelo');
+  var raiz = document.getElementById('app');
+  var comp;
+  window.DCLogic = function (props) { this.props = props || {}; this.state = null; };
+  DCLogic.prototype.setState = function (o) { this.state = Object.assign({}, this.state, o); montar(); };
+  DCLogic.prototype.forceUpdate = function () { montar(); };
+
+  function valor(escopo, caminho) {
+    caminho = caminho.trim();
+    if (caminho === 'true') return true;
+    if (caminho === 'false') return false;
+    if (/^-?\d/.test(caminho)) return Number(caminho);
+    return caminho.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, escopo);
+  }
+  function trocar(txt, escopo) {
+    var inteiro = txt.match(/^\{\{\s*([^}]+?)\s*\}\}$/);
+    if (inteiro) return valor(escopo, inteiro[1]);
+    return txt.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (_, c) { var v = valor(escopo, c); return v == null ? '' : v; });
+  }
+  function montarNo(no, escopo, destino) {
+    if (no.nodeType === 3) { destino.appendChild(document.createTextNode(trocar(no.nodeValue, escopo))); return; }
+    if (no.nodeType !== 1) return;
+    var tag = no.localName;
+    if (tag === 'sc-for') {
+      var lista = trocar(no.getAttribute('list'), escopo) || [];
+      var nome = no.getAttribute('as');
+      lista.forEach(function (item, i) {
+        var e = Object.create(escopo); e[nome] = item; e.$index = i;
+        no.childNodes.forEach(function (f) { montarNo(f, e, destino); });
+      });
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (trocar(no.getAttribute('value'), escopo)) no.childNodes.forEach(function (f) { montarNo(f, escopo, destino); });
+      return;
+    }
+    var el = document.createElementNS(no.namespaceURI, no.localName);
+    for (var i = 0; i < no.attributes.length; i++) {
+      var a = no.attributes[i];
+      if (a.name.indexOf('hint-') === 0) continue;
+      var v = trocar(a.value, escopo);
+      if (a.name.indexOf('on') === 0 && typeof v === 'function') { el.addEventListener(a.name.slice(2), v); continue; }
+      if (v === false || v == null) continue;
+      el.setAttribute(a.name, String(v));
+    }
+    no.childNodes.forEach(function (f) { montarNo(f, escopo, el); });
+    destino.appendChild(el);
+  }
+  function montar() {
+    var vals = comp.renderVals();
+    var frag = document.createDocumentFragment();
+    tpl.content.childNodes.forEach(function (f) { montarNo(f, vals, frag); });
+    raiz.replaceChildren(frag);
+  }
+  window.__iniciar = function (Classe, props) {
+    comp = new Classe(props);
+    montar();
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      const nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+      if (!this.state || !this.state.lang) {
+        if (nav === 'en' || nav === 'es') this.setState({ lang: nav });
+      }
+    } catch (e) {}
+  }
+  renderVals() {
+    const T = {
+      pt: {
+        navSobre: 'Sobre', navNovidades: 'Novidades', navEmBreve: 'Em breve', navCanal: 'Canal', navBaixar: 'Baixar grátis',
+        selo: 'Brasfoot4ever · Temporada 2026', titulo: 'O Brasfoot não morreu.',
+        subtitulo: 'Brasileirão 2026 completo, Liga das Lendas e recursos novos dentro de cada partida. Instalou, jogou.',
+        btnBaixar: 'Baixar para Windows', btnConhecer: 'Conhecer a distro', infoVersao: 'Versão 2026.12.1 · 38 MB · o Java já vem junto',
+        altAbertura: 'Tela de abertura do Brasfoot com a marca Brasfoot4ever',
+        rotSobre: 'Sobre a distro', h2Sobre: 'O Brasfoot 22-23, de volta em 2026.', destaque: 'Destaque',
+        ariaEscalacao: 'Escalação com a energia de cada jogador e a substituição automática no modo Rápida',
+        escalacao: 'Escalação', subAuto: 'Substituição automática', sai: 'Sai', entra: 'Entra',
+        rotNovidades: 'Novidades', h2Novidades: 'Súmula da última versão.', versaoTitulo: 'Versão',
+        versaoData: 'dezembro de 2026 · primeira versão', primeira: 'primeira versão',
+        novas: ['Brasfoot 2026 completo num instalador só, com o Java embutido', 'Times de 2026 nas Séries A, B, C e D, com os técnicos da temporada',
+          'Liga das Lendas: 16 times históricos numa liga própria', 'Libertadores e premiações de 2026', 'Energia e nota dos jogadores ao vivo',
+          'Substituição automática: Rápida, Flexível ou Tardia', 'Atualização automática: as próximas versões chegam sozinhas'],
+        anteriores: ['Brasfoot 2026 completo num instalador só, com o Java embutido', 'Times de 2026 nas Séries A, B, C e D',
+          'Liga das Lendas, Libertadores e premiações de 2026', 'Energia e nota ao vivo, substituição automática',
+          'Atualização automática'],
+        ariaEmCampo: 'Quadro Em campo: energia e nota de cada jogador durante a partida', emCampo: 'Em campo', energia: 'ENERGIA', nota: 'NOTA',
+        rotEmBreve: 'O que vem por aí', h2EmBreve: 'No banco, aquecendo.', notaEmBreve: 'Chegam pela atualização automática: abriu o jogo, apareceu.',
+        rotDownload: 'Download', h2Download: 'Bola na marca do pênalti.', versaoAtual: 'Versão atual', btnBaixar2: 'Baixar o Brasfoot4ever',
+        requisitos: 'Windows 10 ou 11 · 38 MB · grátis',
+        passos: ['Instale e abra pelo atalho Brasfoot4ever na área de trabalho.', 'Não precisa instalar o Java nem baixar pacotes.',
+          'Se o Windows mostrar "O Windows protegeu o computador", clique em Mais informações e depois em Executar assim mesmo.'],
+        rotCanal: 'Canal no YouTube', h2Canal: 'Acompanhe a distro de perto.',
+        textoCanal: 'Cada versão nova, as carreiras e os bastidores do Brasfoot4ever saem primeiro no canal. Se inscreva e ative o sininho para não perder nada.',
+        btnCanal: 'Inscrever-se no canal', ariaCanal: 'Abrir o canal Brasfoot4ever no YouTube', novosVideos: 'novos vídeos',
+        rodape: 'Brasfoot4ever · projeto de fãs, sem ligação com os criadores do Brasfoot.', topo: 'Voltar ao topo',
+        modos: ['Manual', 'Rápida', 'Flexível', 'Tardia'],
+        numeros: [['172', 'times atualizados para 2026'], ['A a D', 'as quatro séries do Brasileirão'], ['16', 'times lendários numa liga própria'], ['47', 'clubes na Libertadores 2026']],
+        sobre: [['Tudo num instalador só', 'Jogo, times de 2026 e o Java. Nada de baixar o jogo e depois um pacote.'],
+          ['Futebol de 2026', 'As Séries A, B, C e D com os times certos, elencos e técnicos da temporada, mais a Libertadores 2026.'],
+          ['Liga das Lendas', 'Santos de 62, Brasil de 70, Barcelona de 2011 e outros históricos numa liga só deles.'],
+          ['Mais controle na partida', 'Energia na escalação, nota e cansaço ao vivo e substituição automática no estilo que você escolher.']],
+        reservas: [['Ligas da Europa', 'As cinco grandes ligas atualizadas para 2026.', 'aquecendo'], ['Sul-americanos', 'Os elencos dos clubes da Libertadores.', 'aquecendo'],
+          ['Estaduais', 'Paulistão e outros estaduais com os times de 2026.', 'no banco'], ['Lendas v2', 'Escudos próprios e mais times históricos.', 'no banco'],
+          ['Janela de transferências', 'Atualização de meio de temporada com as contratações reais.', 'no banco'],
+          ['Vestiário mais esperto', 'Alerta de cansado e de pendurado, e patrocínios com valor e duração.', 'no banco']]
+      },
+      en: {
+        navSobre: 'About', navNovidades: "What's new", navEmBreve: 'Coming soon', navCanal: 'Channel', navBaixar: 'Free download',
+        selo: 'Brasfoot4ever · 2026 season', titulo: 'Brasfoot is not dead.',
+        subtitulo: 'The full 2026 Brazilian league, a Legends League and new features inside every match. Install and play.',
+        btnBaixar: 'Download for Windows', btnConhecer: 'Discover the distro', infoVersao: 'Version 2026.12.1 · 38 MB · Java included',
+        altAbertura: 'Brasfoot title screen with the Brasfoot4ever brand',
+        rotSobre: 'About the distro', h2Sobre: 'Brasfoot 22-23, back in 2026.', destaque: 'Highlight',
+        ariaEscalacao: 'Line-up showing each player’s energy and automatic substitutions set to Fast',
+        escalacao: 'Line-up', subAuto: 'Automatic substitutions', sai: 'Off', entra: 'On',
+        rotNovidades: "What's new", h2Novidades: 'Report of the latest version.', versaoTitulo: 'Version',
+        versaoData: 'December 2026 · first version', primeira: 'first version',
+        novas: ['The complete 2026 Brasfoot in a single installer, Java included', '2026 teams in Séries A, B, C and D, with the season’s coaches',
+          'Legends League: 16 historic teams in their own league', '2026 Libertadores and prize money', 'Live player energy and ratings',
+          'Automatic substitutions: Fast, Flexible or Late', 'Automatic updates: the next versions arrive on their own'],
+        anteriores: ['The complete 2026 Brasfoot in a single installer, Java included', '2026 teams in Séries A, B, C and D',
+          'Legends League, 2026 Libertadores and prize money', 'Live energy and ratings, automatic substitutions',
+          'Automatic updates'],
+        ariaEmCampo: 'On the pitch panel: each player’s energy and rating during the match', emCampo: 'On the pitch', energia: 'ENERGY', nota: 'RATING',
+        rotEmBreve: 'Coming next', h2EmBreve: 'On the bench, warming up.', notaEmBreve: 'They arrive through automatic updates: open the game and they are there.',
+        rotDownload: 'Download', h2Download: 'Ball on the penalty spot.', versaoAtual: 'Current version', btnBaixar2: 'Download Brasfoot4ever',
+        requisitos: 'Windows 10 or 11 · 38 MB · free',
+        passos: ['Install it and open the Brasfoot4ever shortcut on your desktop.', 'No need to install Java or download packs.',
+          'If Windows shows "Windows protected your PC", click More info and then Run anyway.'],
+        rotCanal: 'YouTube channel', h2Canal: 'Follow the distro up close.',
+        textoCanal: 'Every new version, careers and behind the scenes of Brasfoot4ever come out first on the channel. Subscribe and turn on notifications so you don’t miss a thing.',
+        btnCanal: 'Subscribe to the channel', ariaCanal: 'Open the Brasfoot4ever channel on YouTube', novosVideos: 'new videos',
+        rodape: 'Brasfoot4ever · a fan project, not affiliated with the creators of Brasfoot.', topo: 'Back to top',
+        modos: ['Manual', 'Fast', 'Flexible', 'Late'],
+        numeros: [['172', 'teams updated for 2026'], ['A to D', 'all four Brazilian divisions'], ['16', 'legendary teams in their own league'], ['47', 'clubs in the 2026 Libertadores']],
+        sobre: [['Everything in one installer', 'Game, 2026 teams and Java. No downloading the game and then a pack.'],
+          ['2026 football', 'Séries A, B, C and D with the right teams, squads and coaches of the season, plus the 2026 Libertadores.'],
+          ['Legends League', 'Santos 1962, Brazil 1970, Barcelona 2011 and other historic sides in a league of their own.'],
+          ['More control in the match', 'Energy in the line-up, live ratings and fatigue, and automatic substitutions in the style you choose.']],
+        reservas: [['European leagues', 'The big five leagues updated for 2026.', 'warming up'], ['South Americans', 'Squads of the Libertadores clubs.', 'warming up'],
+          ['State leagues', 'Paulistão and other state leagues with the 2026 teams.', 'on the bench'], ['Legends v2', 'Own crests and more historic teams.', 'on the bench'],
+          ['Transfer window', 'Mid-season update with the real signings.', 'on the bench'],
+          ['Smarter dressing room', 'Tired and suspension-risk alerts, and sponsorships with value and length.', 'on the bench']]
+      },
+      es: {
+        navSobre: 'Acerca', navNovidades: 'Novedades', navEmBreve: 'Próximamente', navCanal: 'Canal', navBaixar: 'Descarga gratis',
+        selo: 'Brasfoot4ever · Temporada 2026', titulo: 'Brasfoot no ha muerto.',
+        subtitulo: 'El Brasileirão 2026 completo, una Liga de Leyendas y novedades dentro de cada partido. Instalar y jugar.',
+        btnBaixar: 'Descargar para Windows', btnConhecer: 'Conocer la distro', infoVersao: 'Versión 2026.12.1 · 38 MB · Java incluido',
+        altAbertura: 'Pantalla de inicio de Brasfoot con la marca Brasfoot4ever',
+        rotSobre: 'Acerca de la distro', h2Sobre: 'Brasfoot 22-23, de vuelta en 2026.', destaque: 'Destacado',
+        ariaEscalacao: 'Alineación con la energía de cada jugador y los cambios automáticos en modo Rápido',
+        escalacao: 'Alineación', subAuto: 'Cambios automáticos', sai: 'Sale', entra: 'Entra',
+        rotNovidades: 'Novedades', h2Novidades: 'Acta de la última versión.', versaoTitulo: 'Versión',
+        versaoData: 'diciembre de 2026 · primera versión', primeira: 'primera versión',
+        novas: ['Brasfoot 2026 completo en un solo instalador, con Java incluido', 'Equipos 2026 en las Séries A, B, C y D, con los técnicos de la temporada',
+          'Liga de Leyendas: 16 equipos históricos en su propia liga', 'Libertadores y premios de 2026', 'Energía y nota de los jugadores en vivo',
+          'Cambios automáticos: Rápido, Flexible o Tardío', 'Actualización automática: las próximas versiones llegan solas'],
+        anteriores: ['Brasfoot 2026 completo en un solo instalador, con Java incluido', 'Equipos 2026 en las Séries A, B, C y D',
+          'Liga de Leyendas, Libertadores y premios 2026', 'Energía y nota en vivo, cambios automáticos',
+          'Actualización automática'],
+        ariaEmCampo: 'Panel En el campo: energía y nota de cada jugador durante el partido', emCampo: 'En el campo', energia: 'ENERGÍA', nota: 'NOTA',
+        rotEmBreve: 'Lo que viene', h2EmBreve: 'En el banco, calentando.', notaEmBreve: 'Llegan con la actualización automática: abres el juego y ya están.',
+        rotDownload: 'Descarga', h2Download: 'Balón en el punto penal.', versaoAtual: 'Versión actual', btnBaixar2: 'Descargar Brasfoot4ever',
+        requisitos: 'Windows 10 u 11 · 38 MB · gratis',
+        passos: ['Instálalo y abre el acceso directo Brasfoot4ever en el escritorio.', 'No hace falta instalar Java ni descargar paquetes.',
+          'Si Windows muestra "Windows protegió su PC", haz clic en Más información y luego en Ejecutar de todas formas.'],
+        rotCanal: 'Canal de YouTube', h2Canal: 'Sigue la distro de cerca.',
+        textoCanal: 'Cada versión nueva, las carreras y lo que pasa detrás de Brasfoot4ever salen primero en el canal. Suscríbete y activa la campanita para no perderte nada.',
+        btnCanal: 'Suscribirse al canal', ariaCanal: 'Abrir el canal Brasfoot4ever en YouTube', novosVideos: 'videos nuevos',
+        rodape: 'Brasfoot4ever · proyecto de fans, sin relación con los creadores de Brasfoot.', topo: 'Volver arriba',
+        modos: ['Manual', 'Rápido', 'Flexible', 'Tardío'],
+        numeros: [['172', 'equipos actualizados para 2026'], ['A a D', 'las cuatro divisiones de Brasil'], ['16', 'equipos legendarios en su propia liga'], ['47', 'clubes en la Libertadores 2026']],
+        sobre: [['Todo en un solo instalador', 'Juego, equipos 2026 y Java. Nada de bajar el juego y después un paquete.'],
+          ['Fútbol de 2026', 'Las Séries A, B, C y D con los equipos correctos, plantillas y técnicos de la temporada, más la Libertadores 2026.'],
+          ['Liga de Leyendas', 'Santos 1962, Brasil 1970, Barcelona 2011 y otros históricos en una liga solo para ellos.'],
+          ['Más control en el partido', 'Energía en la alineación, nota y cansancio en vivo y cambios automáticos con el estilo que elijas.']],
+        reservas: [['Ligas de Europa', 'Las cinco grandes ligas actualizadas para 2026.', 'calentando'], ['Sudamericanos', 'Las plantillas de los clubes de la Libertadores.', 'calentando'],
+          ['Estaduales', 'El Paulistão y otros estaduales con los equipos 2026.', 'en el banco'], ['Leyendas v2', 'Escudos propios y más equipos históricos.', 'en el banco'],
+          ['Mercado de pases', 'Actualización de mitad de temporada con los fichajes reales.', 'en el banco'],
+          ['Vestuario más listo', 'Alertas de cansancio y de tarjetas, y patrocinios con valor y duración.', 'en el banco']]
+      }
+    };
+    const lang = (this.state && this.state.lang) || this.props.idioma || 'pt';
+    const t = T[lang] || T.pt;
+    const x = Object.assign({}, t, {
+      modos: t.modos.map((m, i) => i === 1
+        ? { t: m, fundo: '#0b5d2e', cor: '#ffffff', sombra: '0 2px 0 #063b1d' }
+        : { t: m, fundo: 'transparent', cor: '#2c4a37', sombra: 'none' }),
+      numeros: t.numeros.map(([v, d]) => ({ v, t: d })),
+      sobre: t.sobre.map(([titulo, d], i) => i === 3
+        ? { n: i + 1, t: titulo, d, destaque: true, fundo: '#ffd000', pad: '18px', bola: '#ffffff', sombra: '0 6px 0 #c9a400' }
+        : { n: i + 1, t: titulo, d, destaque: false, fundo: 'transparent', pad: '0 18px', bola: '#e7f5e5', sombra: 'none' }),
+      reservas: t.reservas.map(([titulo, d, status], i) => ({ n: 12 + i, t: titulo, d, status }))
+    });
+    const menuAberto = !!(this.state && this.state.menu);
+    const idiomas = [['pt', 'Português (Brasil)'], ['en', 'English'], ['es', 'Español']].map(([id, nome]) => ({
+      nome, br: id === 'pt', uk: id === 'en', es: id === 'es', marcado: id === lang,
+      ativo: id === lang ? 'true' : 'false', fundo: id === lang ? '#eef8ec' : 'transparent',
+      escolher: () => this.setState({ lang: id, menu: false })
+    }));
+    return {
+      x,
+      idiomas,
+      atual: idiomas.find((i) => i.marcado) || idiomas[0],
+      menuAberto,
+      expandido: menuAberto ? 'true' : 'false',
+      rotuloIdioma: lang === 'en' ? 'Language' : 'Idioma',
+      alternarMenu: () => this.setState({ menu: !menuAberto }),
+      mostrarEmBreve: this.props.mostrarEmBreve ?? false,
+      titulares: [
+        ['A', 'Kaique Kenji', 98, '22%', '13%'], ['A', 'Kaio Jorge', 92, '50%', '11%'], ['A', 'Keny Arroyo', 96, '78%', '13%'],
+        ['M', 'M. Pereira', 78, '26%', '36%'], ['M', 'F. Peralta', 88, '74%', '36%'], ['M', 'Gerson', 61, '50%', '48%'],
+        ['L', 'Gabriel Rojas', 72, '13%', '67%'], ['Z', 'Fabrício Bruno', 90, '38%', '71%'], ['Z', 'Jonathan Jesus', 92, '62%', '71%'], ['L', 'Kauã Moraes', 86, '87%', '67%'],
+        ['G', 'Otávio', 100, '50%', '90%']
+      ].map(([p, nome, en, x2, y]) => ({ p, nome, x: x2, y, largura: en + '%',
+        camisa: p === 'G' ? '#1f2a24' : '#1d4ed8',
+        cor: en >= 85 ? '#22c55e' : en >= 70 ? '#facc15' : en >= 55 ? '#fb923c' : '#ef4444' })),
+      emCampo: [
+        ['G', 'Otávio', 100, '6,5'], ['L', 'Gabriel Rojas', 78, '5,8'], ['L', 'Kauã Moraes', 94, '5,8'],
+        ['Z', 'Fabrício Bruno', 78, '5,8'], ['Z', 'Jonathan Jesus', 84, '5,8'], ['M', 'Gerson', 78, '5,8'],
+        ['M', 'Matheus Pereira', 78, '5,8'], ['M', 'Fabrizio Peralta', 84, '5,8'], ['A', 'Kaique Kenji', 94, '6,4'],
+        ['A', 'Kaio Jorge', 84, '6,4'], ['A', 'Keny Arroyo', 94, '5,8']
+      ].map(([p, nome, en, nota]) => {
+        const verde = en >= 85;
+        const n = parseFloat(nota.replace(',', '.'));
+        const notaTxt = lang === 'en' ? nota.replace(',', '.') : nota;
+        return { p, nome, nota: notaTxt, energia: en + '%', largura: en + '%',
+          barra: verde ? 'linear-gradient(180deg, #4ade80, #16a34a)' : 'linear-gradient(180deg, #fde047, #eab308)',
+          brilho: verde ? 'rgba(74,222,128,.55)' : 'rgba(253,224,71,.5)',
+          notaCor: n >= 7 ? '#16a34a' : n >= 6 ? '#5b6b62' : '#d97706' };
+      })
+    };
+  }
+}
+__iniciar(Component, { mostrarEmBreve: false, idioma: 'pt' });
+</script>
+</body>
+</html>
