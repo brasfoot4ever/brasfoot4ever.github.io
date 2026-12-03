@@ -322,6 +322,21 @@ a{color:#0b5d2e}a:hover{color:#063b1d}
 </sc-for>
 </div>
 </div>
+<div id="editor" style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; background: #ffffff; border-radius: 16px; padding: 22px 26px; box-shadow: 0 6px 0 #6fb86a">
+<div style="flex: none; width: 64px; height: 64px; border-radius: 16px; background: #0b3d24; display: flex; align-items: center; justify-content: center">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffd000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path></svg>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
+<h3 style="margin: 0; font: 800 30px/1 'Barlow Condensed', sans-serif; color: #0b3d24">{{ x.editorTitulo }}</h3>
+<span style="background: #eef8ec; color: #0b5d2e; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px">{{ x.editorSelo }}</span>
+</div>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #3d5a47; max-width: 60ch">{{ x.editorTexto }}</p>
+<div style="margin-top: 6px; font-size: 14px; color: #557562">{{ x.editorInfo }}</div>
+</div>
+<a href="https://storage.googleapis.com/brasfoot4ever/downloads/BrasfootEditor.exe" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 14px; background: #0b5d2e; color: #ffffff; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 6px 0 #063b1d">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>{{ x.editorBtn }}</a>
+</div>
 </div>
 </section>
 
@@ -467,7 +482,10 @@ class Component extends DCLogic {
           'Atualização automática'],
         ariaEmCampo: 'Quadro Em campo: energia e nota de cada jogador durante a partida', emCampo: 'Em campo', energia: 'ENERGIA', nota: 'NOTA',
         rotEmBreve: 'O que vem por aí', h2EmBreve: 'No banco, aquecendo.', notaEmBreve: 'Chegam pela atualização automática: abriu o jogo, apareceu.',
-        rotDownload: 'Download', h2Download: 'Bola na marca do pênalti.', versaoAtual: 'Versão atual', btnBaixar2: 'Baixar o Brasfoot4ever',
+        rotDownload: 'Download', h2Download: 'Bola na marca do pênalti.',
+        editorTitulo: 'BrasfootEditor portátil', editorSelo: 'sem instalar', editorBtn: 'Baixar o editor',
+        editorTexto: 'Edite times e jogadores e instale pacotes como o Brasileirão 2026. Um arquivo só: baixou, abriu.',
+        editorInfo: 'Windows 10 ou 11 · 22 MB · versão 2026.12.1 · já vem junto no Brasfoot4ever', versaoAtual: 'Versão atual', btnBaixar2: 'Baixar o Brasfoot4ever',
         requisitos: 'Windows 10 ou 11 · 38 MB · grátis',
         passos: ['Instale e abra pelo atalho Brasfoot4ever na área de trabalho.', 'Não precisa instalar o Java nem baixar pacotes.',
           'Se o Windows mostrar "O Windows protegeu o computador", clique em Mais informações e depois em Executar assim mesmo.'],
@@ -521,7 +539,10 @@ class Component extends DCLogic {
           'Automatic updates'],
         ariaEmCampo: 'On the pitch panel: each player’s energy and rating during the match', emCampo: 'On the pitch', energia: 'ENERGY', nota: 'RATING',
         rotEmBreve: 'Coming next', h2EmBreve: 'On the bench, warming up.', notaEmBreve: 'They arrive through automatic updates: open the game and they are there.',
-        rotDownload: 'Download', h2Download: 'Ball on the penalty spot.', versaoAtual: 'Current version', btnBaixar2: 'Download Brasfoot4ever',
+        rotDownload: 'Download', h2Download: 'Ball on the penalty spot.',
+        editorTitulo: 'Portable BrasfootEditor', editorSelo: 'no install', editorBtn: 'Download the editor',
+        editorTexto: 'Edit teams and players and install packs like the 2026 Brazilian league. A single file: download and open.',
+        editorInfo: 'Windows 10 or 11 · 22 MB · version 2026.12.1 · also included with Brasfoot4ever', versaoAtual: 'Current version', btnBaixar2: 'Download Brasfoot4ever',
         requisitos: 'Windows 10 or 11 · 38 MB · free',
         passos: ['Install it and open the Brasfoot4ever shortcut on your desktop.', 'No need to install Java or download packs.',
           'If Windows shows "Windows protected your PC", click More info and then Run anyway.'],
@@ -575,7 +596,10 @@ class Component extends DCLogic {
           'Actualización automática'],
         ariaEmCampo: 'Panel En el campo: energía y nota de cada jugador durante el partido', emCampo: 'En el campo', energia: 'ENERGÍA', nota: 'NOTA',
         rotEmBreve: 'Lo que viene', h2EmBreve: 'En el banco, calentando.', notaEmBreve: 'Llegan con la actualización automática: abres el juego y ya están.',
-        rotDownload: 'Descarga', h2Download: 'Balón en el punto penal.', versaoAtual: 'Versión actual', btnBaixar2: 'Descargar Brasfoot4ever',
+        rotDownload: 'Descarga', h2Download: 'Balón en el punto penal.',
+        editorTitulo: 'BrasfootEditor portátil', editorSelo: 'sin instalar', editorBtn: 'Descargar el editor',
+        editorTexto: 'Edita equipos y jugadores e instala paquetes como el Brasileirão 2026. Un solo archivo: descargar y abrir.',
+        editorInfo: 'Windows 10 u 11 · 22 MB · versión 2026.12.1 · también viene con Brasfoot4ever', versaoAtual: 'Versión actual', btnBaixar2: 'Descargar Brasfoot4ever',
         requisitos: 'Windows 10 u 11 · 38 MB · gratis',
         passos: ['Instálalo y abre el acceso directo Brasfoot4ever en el escritorio.', 'No hace falta instalar Java ni descargar paquetes.',
           'Si Windows muestra "Windows protegió su PC", haz clic en Más información y luego en Ejecutar de todas formas.'],
