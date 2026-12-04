@@ -7,7 +7,6 @@
 <meta name="description" content="Brasfoot4ever: a Copa do Mundo 2026 de verdade, com os grupos do sorteio e os convocados reais, Brasileirão 2026 completo, Liga das Lendas, energia e nota ao vivo. Grátis, num instalador só.">
 <meta property="og:title" content="Brasfoot4ever: o Brasfoot não morreu">
 <meta property="og:description" content="Copa do Mundo 2026 de verdade: 48 seleções nos grupos do sorteio e os 26 convocados reais de cada uma. Mais o Brasileirão 2026 completo e a Liga das Lendas. Grátis.">
-<meta property="og:image" content="img/abertura.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23ffd000'/%3E%3Cpath d='M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8' fill='none' stroke='%230b3d24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -308,7 +307,7 @@ a{color:#0b5d2e}a:hover{color:#063b1d}
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 36px">
 <div style="flex: 1 1 420px; min-width: 0; border: 4px solid #ffffff; border-radius: 16px; padding: 36px 28px 32px; text-align: center; background: rgba(255,255,255,.35)">
 <div style="font-size: 14px; font-weight: 700; color: #1d4a2f">{{ x.versaoAtual }}</div>
-<div style="font: 800 68px/1 'Barlow Condensed', sans-serif; color: #0b3d24">2026.12.2</div>
+<div style="font: 800 68px/1 'Barlow Condensed', sans-serif; color: #0b3d24">2026.12.3</div>
 <a href="https://storage.googleapis.com/brasfoot4ever/downloads/Brasfoot4ever-Setup.exe" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; min-height: 60px; padding: 0 30px; border-radius: 14px; background: #ffd000; color: #0b3d24; font-weight: 700; font-size: 19px; text-decoration: none; box-shadow: 0 6px 0 #c9a400">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>{{ x.btnBaixar2 }}</a>
 <div style="margin-top: 14px; font-size: 14px; color: #1d4a2f">{{ x.requisitos }}</div>
@@ -451,7 +450,7 @@ class Component extends DCLogic {
         navCopa: 'Copa 2026', navSobre: 'Sobre', navNovidades: 'Novidades', navEmBreve: 'Em breve', navCanal: 'Canal', navBaixar: 'Baixar grátis',
         selo: 'Novo: Copa do Mundo 2026 de verdade', titulo: 'O Brasfoot não morreu.',
         subtitulo: 'Brasileirão 2026 completo, a Copa do Mundo 2026 com os grupos e convocados reais, Liga das Lendas e recursos novos dentro de cada partida. Instalou, jogou.',
-        btnBaixar: 'Baixar para Windows', btnConhecer: 'Conhecer a distro', infoVersao: 'Versão 2026.12.2 · 38 MB · o Java já vem junto',
+        btnBaixar: 'Baixar para Windows', btnConhecer: 'Conhecer a distro', infoVersao: 'Versão 2026.12.3 · 38 MB · o Java já vem junto',
         altAbertura: 'Tela de abertura do Brasfoot com a marca Brasfoot4ever',
         rotSobre: 'Sobre a distro', h2Sobre: 'O Brasfoot 22-23, de volta em 2026.', destaque: 'Destaque',
         ariaEscalacao: 'Escalação com a energia de cada jogador e a substituição automática no modo Rápida',
@@ -460,6 +459,11 @@ class Component extends DCLogic {
         versaoData121: 'dezembro de 2026 · primeira versão', maisRecente: 'Mais recente', verAnterior: 'Versão anterior', verProxima: 'Versão seguinte', copaPainel: 'Copa do Mundo 2026', selecao: 'SELEÇÃO', convocados: 'CONVOCADOS', ariaGrupoC: 'Grupo C da Copa do Mundo 2026 no jogo: Brasil, Marrocos, Haiti e Escócia, cada um com 26 convocados',
         v121: ['Primeira versão da distro: Brasfoot 2026 completo num instalador só, com o Java embutido', 'Times de 2026 nas Séries A, B, C e D, com os técnicos da temporada', 'Craques com estrela: Neymar, Arrascaeta, Hulk, Vitor Roque e mais 41 jogadores do Brasileirão', 'Força dos times recalculada: reputação pelo ranking da CBF e nível pelo valor do elenco de 2026', 'Liga das Lendas: 16 times históricos numa liga própria', 'Libertadores e premiações de 2026', 'Energia e nota dos jogadores ao vivo', 'Substituição automática: Rápida, Flexível ou Tardia', 'Atualização automática: as próximas versões chegam sozinhas'],
         versaoData: 'dezembro de 2026', primeira: 'primeira versão',
+        v123: ['Estaduais 2026 com os clubes reais: Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano, Cearense, Pernambucano e Goiano, com as fórmulas e os rebaixamentos de 2026',
+          'Libertadores 2026 completa: os 47 clubes reais, com os 11 que faltavam no jogo, e elencos de 2026 dos sul-americanos',
+          'Tela tática nova no intervalo: os dois campos lado a lado, notas ao vivo, cartões amarelos, tática do adversário e trocas com o banco',
+          'Cartões acumulados na escalação: pendurados e suspensos aparecem ao lado da camisa',
+          'Contratações com prazo de regularização sorteado: o reforço chega ao elenco, mas só joga depois de alguns dias'],
         novas: ['Copa do Mundo 2026 de verdade: 48 seleções nos grupos do sorteio, com os 26 convocados reais de cada uma, e mata-mata com 16-avos e melhores terceiros',
           'Cliques mais firmes: os botões dos menus agora respondem mesmo com o mouse em movimento',
           'Tela de abertura mais nítida, sem ficar borrada com o zoom do Windows',
@@ -508,7 +512,7 @@ class Component extends DCLogic {
         navCopa: 'World Cup 2026', navSobre: 'About', navNovidades: "What's new", navEmBreve: 'Coming soon', navCanal: 'Channel', navBaixar: 'Free download',
         selo: 'New: the real 2026 World Cup', titulo: 'Brasfoot is not dead.',
         subtitulo: 'The full 2026 Brazilian league, the 2026 World Cup with the real groups and squads, a Legends League and new features inside every match. Install and play.',
-        btnBaixar: 'Download for Windows', btnConhecer: 'Discover the distro', infoVersao: 'Version 2026.12.2 · 38 MB · Java included',
+        btnBaixar: 'Download for Windows', btnConhecer: 'Discover the distro', infoVersao: 'Version 2026.12.3 · 38 MB · Java included',
         altAbertura: 'Brasfoot title screen with the Brasfoot4ever brand',
         rotSobre: 'About the distro', h2Sobre: 'Brasfoot 22-23, back in 2026.', destaque: 'Highlight',
         ariaEscalacao: 'Line-up showing each player’s energy and automatic substitutions set to Fast',
@@ -517,6 +521,11 @@ class Component extends DCLogic {
         versaoData121: 'December 2026 · first version', maisRecente: 'Latest', verAnterior: 'Previous version', verProxima: 'Next version', copaPainel: '2026 World Cup', selecao: 'NATION', convocados: 'CALL-UPS', ariaGrupoC: 'Group C of the 2026 World Cup in the game: Brazil, Morocco, Haiti and Scotland, each with 26 call-ups',
         v121: ['First version of the distro: the complete 2026 Brasfoot in a single installer, Java included', '2026 teams in Séries A, B, C and D, with the season’s coaches', 'Star players: Neymar, Arrascaeta, Hulk, Vitor Roque and 41 more from the Brazilian league', 'Team strength recalculated: reputation from the CBF ranking and level from the 2026 squad value', 'Legends League: 16 historic teams in their own league', '2026 Libertadores and prize money', 'Live player energy and ratings', 'Automatic substitutions: Fast, Flexible or Late', 'Automatic updates: the next versions arrive on their own'],
         versaoData: 'December 2026', primeira: 'first version',
+        v123: ['2026 state championships with the real clubs: Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano, Cearense, Pernambucano and Goiano, with the 2026 formats and relegations',
+          'Complete 2026 Copa Libertadores: all 47 real clubs, including the 11 the game was missing, and 2026 squads for the South American teams',
+          'New half-time tactics screen: both pitches side by side, live ratings, yellow cards, the opponent’s tactics and substitutions from the bench',
+          'Accumulated cards on the line-up screen: players one card from a ban and suspended players are marked next to the shirt',
+          'Signings with a random registration period: the new player joins the squad but can only play after a few days'],
         novas: ['The real 2026 World Cup: 48 nations in the drawn groups, each with its 26 real call-ups, and a knockout stage with a round of 32 and the best third-placed teams',
           'Firmer clicks: menu buttons now respond even while the mouse is moving',
           'Sharper title screen, no longer blurry with Windows display scaling',
@@ -565,7 +574,7 @@ class Component extends DCLogic {
         navCopa: 'Mundial 2026', navSobre: 'Acerca', navNovidades: 'Novedades', navEmBreve: 'Próximamente', navCanal: 'Canal', navBaixar: 'Descarga gratis',
         selo: 'Nuevo: el Mundial 2026 de verdad', titulo: 'Brasfoot no ha muerto.',
         subtitulo: 'El Brasileirão 2026 completo, el Mundial 2026 con los grupos y convocados reales, una Liga de Leyendas y novedades dentro de cada partido. Instalar y jugar.',
-        btnBaixar: 'Descargar para Windows', btnConhecer: 'Conocer la distro', infoVersao: 'Versión 2026.12.2 · 38 MB · Java incluido',
+        btnBaixar: 'Descargar para Windows', btnConhecer: 'Conocer la distro', infoVersao: 'Versión 2026.12.3 · 38 MB · Java incluido',
         altAbertura: 'Pantalla de inicio de Brasfoot con la marca Brasfoot4ever',
         rotSobre: 'Acerca de la distro', h2Sobre: 'Brasfoot 22-23, de vuelta en 2026.', destaque: 'Destacado',
         ariaEscalacao: 'Alineación con la energía de cada jugador y los cambios automáticos en modo Rápido',
@@ -574,6 +583,11 @@ class Component extends DCLogic {
         versaoData121: 'diciembre de 2026 · primera versión', maisRecente: 'Más reciente', verAnterior: 'Versión anterior', verProxima: 'Versión siguiente', copaPainel: 'Mundial 2026', selecao: 'SELECCIÓN', convocados: 'CONVOCADOS', ariaGrupoC: 'Grupo C del Mundial 2026 en el juego: Brasil, Marruecos, Haití y Escocia, cada uno con 26 convocados',
         v121: ['Primera versión de la distro: Brasfoot 2026 completo en un solo instalador, con Java incluido', 'Equipos 2026 en las Séries A, B, C y D, con los técnicos de la temporada', 'Cracks con estrella: Neymar, Arrascaeta, Hulk, Vitor Roque y 41 jugadores más del Brasileirão', 'Fuerza de los equipos recalculada: reputación según el ranking de la CBF y nivel según el valor de la plantilla 2026', 'Liga de Leyendas: 16 equipos históricos en su propia liga', 'Libertadores y premios de 2026', 'Energía y nota de los jugadores en vivo', 'Cambios automáticos: Rápido, Flexible o Tardío', 'Actualización automática: las próximas versiones llegan solas'],
         versaoData: 'diciembre de 2026', primeira: 'primera versión',
+        v123: ['Estaduales 2026 con los clubes reales: Paulistão, Carioca, Mineiro, Gauchão, Paranaense, Catarinense, Baiano, Cearense, Pernambucano y Goiano, con los formatos y descensos de 2026',
+          'Copa Libertadores 2026 completa: los 47 clubes reales, con los 11 que faltaban en el juego, y planteles 2026 de los sudamericanos',
+          'Nueva pantalla táctica en el descanso: los dos campos lado a lado, notas en vivo, tarjetas amarillas, la táctica del rival y cambios desde el banco',
+          'Tarjetas acumuladas en la alineación: los apercibidos y los suspendidos aparecen junto a la camiseta',
+          'Fichajes con plazo de inscripción sorteado: el refuerzo llega al plantel, pero solo juega después de algunos días'],
         novas: ['El Mundial 2026 de verdad: 48 selecciones en los grupos del sorteo, con los 26 convocados reales de cada una, y eliminatorias con dieciseisavos y mejores terceros',
           'Clics más firmes: los botones de los menús ahora responden aunque el mouse esté en movimiento',
           'Pantalla de inicio más nítida, sin verse borrosa con el zoom de Windows',
@@ -637,6 +651,7 @@ class Component extends DCLogic {
     const fases = t.fases.map(([titulo, n], i, a) => ({ t: titulo, n, seta: i < a.length - 1,
       fundo: i === a.length - 1 ? '#ffd000' : 'rgba(255,255,255,.1)', cor: i === a.length - 1 ? '#0b3d24' : '#ffffff' }));
     const versoes = [
+      { num: '2026.12.3', data: t.versaoData, itens: t.v123, copa: false, emCampo: false },
       { num: '2026.12.2', data: t.versaoData, itens: t.novas, copa: true, emCampo: false },
       { num: '2026.12.1', data: t.versaoData121, itens: t.v121, copa: false, emCampo: true }
     ];
